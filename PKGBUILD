@@ -1,4 +1,3 @@
-# $Id: PKGBUILD,v 1.11 2009/07/06 09:48:07 spupykin Exp $
 # Maintainer: Sergej Pupykin <pupykin.s+arch@gmail.com>
 # Contributor: William Rea <sillywilly@gmail.com>
 
