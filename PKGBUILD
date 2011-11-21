@@ -9,7 +9,8 @@ arch=('any')
 url="http://maven.apache.org"
 license=('APACHE')
 depends=('java-environment')
-backup=(opt/maven/conf/settings.xml)
+makedepends=('apache-ant')
+backup=('opt/maven/conf/settings.xml')
 source=(http://www.sai.msu.su/apache//maven/source/apache-maven-$pkgver-src.tar.gz
 	maven.sh)
 md5sums=('09c0b476d8ff2120c673a7fc06bd662a'
@@ -17,6 +18,9 @@ md5sums=('09c0b476d8ff2120c673a7fc06bd662a'
 
 build() {
   cd $srcdir/apache-maven-$pkgver
+
+  . /etc/profile.d/jre.sh
+  . /etc/profile.d/jdk.sh
 
   mkdir -p $srcdir/repo
   mkdir $pkgdir/opt
