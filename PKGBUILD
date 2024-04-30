@@ -3,14 +3,14 @@
 # Contributor: William Rea <sillywilly@gmail.com>
 
 pkgname=maven
-pkgver=3.8.7
+pkgver=3.9.6
 pkgrel=1
 pkgdesc='Java project management and project comprehension tool'
 url='https://maven.apache.org'
 arch=('any')
-license=('APACHE')
+license=('Apache-2.0')
 depends=('java-environment>=8' 'bash' 'procps-ng')
-makedepends=('maven' 'java-environment=8')
+makedepends=('maven' 'java-environment=21')
 backup=('opt/maven/conf/settings.xml')
 source=(https://downloads.apache.org/maven/maven-3/${pkgver}/source/apache-maven-${pkgver}-src.tar.gz{,.asc}
         # both bin artifacts are only used for reproducible builds from source
@@ -24,12 +24,13 @@ validpgpkeys=(
   'BBE7232D7991050B54C8EA0ADC08637CA615D22C' # Enrico Olivelli <eolivelli@apache.org>
   'B02137D875D833D9B23392ECAE5A7FB608A0221C' # Robert Scholte <rfscholte@apache.org>
   '6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688' # Michael Osipov (Java developer) <1983-01-06@gmx.net>
+  '29BEA2A645F2D6CED7FB12E02B172E3E156466E8' # Tamas Cservenak (ASF) (Release key) <cstamas@apache.org>
 )
-sha256sums=('fe13478988307e3160624e2f672fc3d63c7e528e78085885ee57342d693372e5'
+sha256sums=('817d8fbfc1f4d91712bfb1ff839a603f9873c4125e89151ae52b56f72ee8043e'
             'SKIP'
-            '628b49352130d1d25d5519b1c724f0efe58b86bad55f37a694ca8f73f11e3604'
+            '6eedd2cae3626d6ad3a5c9ee324bd265853d64297f07f033430755bd0e0c3a4b'
             'SKIP'
-            'ea9877cc10162f7503fc1ef29c6d81174c3eb0aa9de7d0b4381c9a40949b4213'
+            '8d564cbd85ebf41a9a3f32f8e8be9af5238655431c90892da826cb8fd1df7b47'
             '17d9b8efa6a922907110026273443bcc8d83e061e14ac82cb5052b483acc9b76')
 
 _buildnumber() {
@@ -42,10 +43,13 @@ _buildnumber() {
 build() {
   cd apache-maven-${pkgver}
 
-  export PATH="/usr/lib/jvm/java-8-openjdk/bin:${PATH}"
+  export JAVA_HOME="/usr/lib/jvm/java-21-openjdk"
+  export PATH="/usr/lib/jvm/java-21-openjdk/bin:$PATH"
+  # Consult the link for JDK and line separator of buildpec for reproducible
+  # https://github.com/jvm-repo-rebuild/reproducible-central/blob/master/content/org/apache/maven/maven/README.md
   mvn package \
     -DbuildNumber="$(_buildnumber)" \
-    -Dline.separator=$'\r\n' \
+    -Dline.separator=$'\n' \
     -Dproject.build.sourceEncoding=UTF-8 -e \
     -Dmaven.repo.local="${srcdir}/repo" \
     -DskipTests
@@ -62,7 +66,8 @@ build() {
 check() {
   cd apache-maven-${pkgver}
 
-  export PATH="/usr/lib/jvm/java-8-openjdk/bin:${PATH}"
+  export JAVA_HOME="/usr/lib/jvm/java-21-openjdk"
+  export PATH="/usr/lib/jvm/java-21-openjdk/bin:$PATH"
   mvn test \
     -Dmaven.repo.local="${srcdir}/repo"
 }
