@@ -1,7 +1,7 @@
 pkgbase = maven
 	pkgdesc = Java project management and project comprehension tool
 	pkgver = 3.9.6
-	pkgrel = 1
+	pkgrel = 2
 	url = https://maven.apache.org
 	arch = any
 	license = Apache-2.0
@@ -11,7 +11,7 @@ pkgbase = maven
 	depends = bash
 	depends = procps-ng
 	noextract = apache-maven-3.9.6-bin.tar.gz
-	backup = opt/maven/conf/settings.xml
+	backup = usr/share/java/maven/conf/settings.xml
 	source = https://downloads.apache.org/maven/maven-3/3.9.6/source/apache-maven-3.9.6-src.tar.gz
 	source = https://downloads.apache.org/maven/maven-3/3.9.6/source/apache-maven-3.9.6-src.tar.gz.asc
 	source = https://downloads.apache.org/maven/maven-3/3.9.6/binaries/apache-maven-3.9.6-bin.tar.gz
@@ -29,6 +29,6 @@ pkgbase = maven
 	sha256sums = 6eedd2cae3626d6ad3a5c9ee324bd265853d64297f07f033430755bd0e0c3a4b
 	sha256sums = SKIP
 	sha256sums = 8d564cbd85ebf41a9a3f32f8e8be9af5238655431c90892da826cb8fd1df7b47
-	sha256sums = 17d9b8efa6a922907110026273443bcc8d83e061e14ac82cb5052b483acc9b76
+	sha256sums = 15557fc169d83396238df69b5c1d5551cb9c570629decedd6b484d3b4e422546
 
 pkgname = maven
