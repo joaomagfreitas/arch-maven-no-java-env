@@ -76,7 +76,7 @@ check() {
 package() {
   cd apache-maven-${pkgver}
 
-  install -Dm 755 ../maven.sh -t "${pkgdir}/etc/profile.d"
+  install -Dm 644 ../maven.sh -t "${pkgdir}/etc/profile.d"
 
   install -d "${pkgdir}/usr/share/java/${pkgname}"
   bsdtar xf apache-maven/target/apache-maven-${pkgver}-bin.tar.gz \
